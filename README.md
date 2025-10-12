@@ -1,117 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Electric Bill Calculator</title>
-        <style>
-            body {
-                font-family: Arial, sans-serif;
-                background: #FFA4A4;
-                margin: 0;
-                padding: 0;
-            }
-            
-            h1 {
-                text-align: center;
-                margin-top: 40px;
-                color: #2d3e50;
-            }
-            
-            form {
-                background: #F4E9D7;
-                max-width: 350px;
-                margin: 40px auto;
-                padding: 30px 25px;
-                border-radius: 10px;
-                box-shadow: 0 2px 8px rgba(44, 62, 80, 0.1);
-            }
-            
-            label {
-                display: block;
-                margin-bottom: 8px;
-                color: #0046FF;
-                font-weight: bold;
-            }
-            input[type="number"], input[type="text"] {
-                width: 100%;
-                padding: 8px;
-                margin-bottom: 18px;
-                border: 1px solid #bdc3c7;
-                border-radius: 5px;
-                font-size: 16px;
-            }
-            button {
-                width: 100%;
-                padding: 10px;
-                background: #0046FF;
-                color: #fff;
-                border: none;
-                border-radius: 5px;
-                font-size: 16px;
-                cursor: pointer;
-                transition: background 0.2s;
-            }
-            button:hover {
-                background: #3498db;
-            }
-            
-            table, td {
-            border: 1px solid black;
-            }
-            
-        </style>
-    </head>
-    <body>
-        <h1>Electric Bill Calculator</h1>
 
-  <label>Month:</label>
-  <input type="text" id="month" placeholder=" January">
-  <br><br>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electricity Bill Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-  <label>Power Consumption (kWh):</label>
-  <input type="number" id="power" placeholder="100">
-  <br><br>
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
 
-  <label>Cost per kWh (₱):</label>
-  <input type="number" id="cost" placeholder="10">
-  <br><br>
+    table,
+    td,
+    th {
+      border: 1px solid black;
+      border-collapse: collapse;
+      padding: 8px;
+    }
 
-  <button type="button" onclick="myFunction()">Calculate</button>
-  <br><br>
+    table {
+      width: 100%;
+      margin-top: 20px;
+    }
 
-  <table id="results_table" border="1" cellpadding="5">
-    <tr>
-      <th>Month</th>
-      <th>Power Consumption (kWh)</th>
-      <th>Cost Per kWh (₱)</th>
-      <th>Result</th>
-    </tr>
-  </table>
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
 
+    .form-group {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    label {
+      width: 200px;
+      font-weight: bold;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      flex: 1;
+      padding: 8px;
+      border: 1px solid #bdc3c7;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2980b9;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #3498db;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Electricity Bill Calculator</h1>
+    <div class="form-group">
+      <label for="month">Month:</label>
+      <input type="text" id="month" placeholder=" January">
+    </div>
+    <div class="form-group">
+      <label for="power_consumption">Power Consumption (kWh):</label>
+      <input type="number" id="power_consumption" min="placeholder=" 100">
+    </div>
+    <div class="form-group">
+      <label for="cost_per_kwh">Cost Per kWh (₱):</label>
+      <input type="number" id="cost_per_kwh" min=" placeholder=">
+    </div>
+    <button onclick="calculate()">Calculate</button>
+
+    <h2>Result:</h2>
+    <table id="results_table">
+      <tr>
+        <th>Month</th>
+        <th>Power Consumption (kWh)</th>
+        <th>Cost Per kWh (₱)</th>
+        <th>Total Result </th>
+      </tr>
+    </table>
+  </div>
   <script>
-    function myFunction() {
-      var results_table = document.getElementById("results_table");
+    function calculate() {
       var month = document.getElementById("month").value;
-      var power = document.getElementById("power").value;
-      var cost = document.getElementById("cost").value;
+      var powerConsumption = document.getElementById("power_consumption").value;
+      var costPerKwh = document.getElementById("cost_per_kwh").value;
+      var results_table = document.getElementById("results_table");
 
-      
-      var total = power * cost;
+      var totalResult = powerConsumption * costPerKwh;
+      var row = results_table.insertRow();
 
-      var row = results_table.insertRow(-1);
-
-      var month_cell = row.insertCell(0);
-      var power_cell = row.insertCell(1);
-      var cost_cell = row.insertCell(2);
-      var result_cell = row.insertCell(3);
-
-      month_cell.innerHTML = month;
-      power_cell.innerHTML = power;
-      cost_cell.innerHTML = cost;
-      result_cell.innerHTML = "₱ " + total.toLocaleString();
+      row.insertCell(0).innerHTML = month;
+      row.insertCell(1).innerHTML = powerConsumption;
+      row.insertCell(2).innerHTML = costPerKwh;
+      row.insertCell(3).innerHTML = `₱ ${totalResult}`;
     }
   </script>
-
 </body>
+
 </html>
